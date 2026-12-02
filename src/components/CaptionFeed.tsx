@@ -515,7 +515,7 @@ export function CaptionFeed({
   return (
     <div id="caption-feed-root" className="feed-shell flex h-[100svh] min-h-[100svh] flex-col overflow-hidden text-[var(--foreground)]">
       <header className="feed-topbar z-30 shrink-0 border-b border-[var(--feed-divider)] bg-[var(--feed-bar)] backdrop-blur-xl">
-        <div className="mx-auto flex h-14 w-full max-w-xl items-center gap-2 px-2">
+        <div className="mx-auto flex h-14 w-full max-w-xl items-center gap-2 pl-2 pr-20 md:pr-2">
           <Link
             href={demo ? "/demo/home" : "/"}
             aria-label="Back to studies"

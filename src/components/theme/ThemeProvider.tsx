@@ -27,6 +27,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<ThemeChoice>("system");
   // Keep initial render deterministic between server and client to avoid hydration drift.
   const [systemTheme, setSystemTheme] = useState<ResolvedTheme>("light");
+  // Don't save anything until the stored choice has been read, or the
+  // initial "system" overwrites it on every page load.
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -35,6 +38,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (stored === "light" || stored === "dark" || stored === "system") {
         setTheme(stored);
       }
+      setLoaded(true);
     });
 
     return () => window.cancelAnimationFrame(frameId);
@@ -59,8 +63,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset.theme = resolvedTheme;
     root.style.colorScheme = resolvedTheme;
-    window.localStorage.setItem(STORAGE_KEY, theme);
-  }, [resolvedTheme, theme]);
+    if (loaded) window.localStorage.setItem(STORAGE_KEY, theme);
+  }, [resolvedTheme, theme, loaded]);
 
   const value = useMemo(
     () => ({ theme, resolvedTheme, setTheme }),

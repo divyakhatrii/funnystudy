@@ -27,9 +27,6 @@ export function TextAlertsCallout({ variant, href = "/settings#text-alerts" }: {
         <BellAlertIcon aria-hidden className="h-5 w-5" />
         Text me when it&apos;s out
       </Link>
-      <p className="text-xs text-[var(--soft)]">
-        Takes about a minute: add your number, enter the code, and turn on text alerts.
-      </p>
     </div>
   );
 }
